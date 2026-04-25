@@ -1,24 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Home from './Home';
+import Staff from './Staff';
+import Store from './Store';
+import Forum from './Forum';
+import Support from './Support';
+import Rules from './Rules';
+import Punishments from './Punishments';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/staff" element={<Staff />} />
+        <Route path="/store" element={<Store />} />
+        <Route path="/forum" element={<Forum />} />
+        <Route path="/support" element={<Support />} />
+        <Route path="/rules" element={<Rules />} />
+        <Route path="/punishments" element={<Punishments />} />
+      </Routes>
+    </Router>
   );
 }
 
